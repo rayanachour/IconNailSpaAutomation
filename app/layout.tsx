@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Icon Nails & Spa | Booking Requests",
-  description: "Staff inbox for missed-call booking requests (demo).",
+  description: "Shared staff inbox for missed-call booking requests.",
 };
 
 export const viewport: Viewport = {

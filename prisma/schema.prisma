@@ -1,0 +1,36 @@
+// To move to Postgres, change `provider` to "postgresql" and update DATABASE_URL.
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum RequestStatus {
+  needs_callback
+  handled
+}
+
+enum RequestSource {
+  demo
+  phone_ai
+}
+
+model BookingRequest {
+  id            String        @id @default(cuid())
+  customerName  String
+  callbackPhone String
+  service       String
+  preferredTime String
+  technician    String        @default("Any")
+  notes         String?
+  status        RequestStatus @default(needs_callback)
+  source        RequestSource
+  callId        String?       @unique
+  createdAt     DateTime      @default(now())
+  handledAt     DateTime?
+
+  @@index([createdAt(sort: Desc)])
+}

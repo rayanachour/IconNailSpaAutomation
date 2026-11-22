@@ -216,13 +216,42 @@ h1 {
   border: 2px solid #9aa5b1;
 }
 
-.demo-badge {
+.source-badge {
   padding: 4px 10px;
   border-radius: 6px;
-  border: 1px dashed var(--brand);
-  color: var(--brand);
   font-size: 14px;
   font-weight: 700;
+}
+
+.source-demo {
+  border: 1px dashed var(--brand);
+  color: var(--brand);
+}
+
+.source-phone_ai {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+}
+
+.error-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 2px solid #b42318;
+  background: #fef3f2;
+  color: #7a271a;
+}
+
+.error-text {
+  margin: 0;
+  font-weight: 600;
+  font-size: 16px;
 }
 
 .received {
@@ -295,6 +324,10 @@ h1 {
   .details {
     grid-template-columns: 1fr 1fr;
     gap: 14px 24px;
+  }
+
+  .details-notes {
+    grid-column: 1 / -1;
   }
 
   .actions {
